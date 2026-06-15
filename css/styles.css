@@ -1,0 +1,283 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --bg-space: #080b0e;
+  --panel-dark: #11161d;
+  --neon-green: #39ff14;
+  --neon-green-glow: rgba(57, 255, 20, 0.4);
+  --neon-blue: #00e5ff;
+  --neon-blue-glow: rgba(0, 229, 255, 0.3);
+  --text-light: #f8f9fa;
+  --font-base: "Space Grotesk", sans-serif;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-space);
+}
+::-webkit-scrollbar-thumb {
+  background: #1c2635;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-green);
+  box-shadow: 0 0 10px var(--neon-green-glow);
+}
+
+/* Base Styles */
+body {
+  font-family: var(--font-base);
+  background-color: var(--bg-space);
+  color: var(--text-light);
+  overflow-x: hidden;
+  background-image: 
+    radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 40px),
+    radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 30px);
+  background-size: 550px 550px, 350px 350px;
+  background-position: 0 0, 40px 60px;
+}
+
+/* Animated Portal CSS */
+.portal-wrapper {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 1.5rem auto;
+}
+
+.portal-ring {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at center, #ffffff 0%, #39ff14 30%, #106604 70%, transparent 100%);
+  box-shadow: 0 0 25px var(--neon-green), inset 0 0 25px var(--neon-green);
+  animation: spinPortal 8s linear infinite, pulseGlow 1.5s ease-in-out infinite alternate;
+}
+
+.portal-center {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  box-shadow: 0 0 15px #ffffff;
+}
+
+@keyframes spinPortal {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulseGlow {
+  from {
+    transform: scale(0.96);
+    box-shadow: 0 0 15px var(--neon-green-glow), inset 0 0 15px var(--neon-green-glow);
+  }
+  to {
+    transform: scale(1.04);
+    box-shadow: 0 0 35px var(--neon-green), inset 0 0 25px var(--neon-green);
+  }
+}
+
+/* Futuristic Heading */
+.heading-multiverse {
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #ffffff;
+  text-shadow: 0 0 10px var(--neon-green-glow);
+}
+
+.heading-multiverse span {
+  color: var(--neon-green);
+  text-shadow: 0 0 15px var(--neon-green);
+}
+
+/* Form Controls and Filters */
+.form-control-sci {
+  background-color: var(--panel-dark) !important;
+  color: var(--text-light) !important;
+  border: 1px solid #222d3d !important;
+  border-radius: 6px;
+  padding: 0.75rem 1.25rem;
+  transition: all 0.3s ease;
+}
+
+.form-control-sci:focus {
+  border-color: var(--neon-green) !important;
+  box-shadow: 0 0 12px var(--neon-green-glow) !important;
+}
+
+.form-select-sci {
+  background-color: var(--panel-dark) !important;
+  color: var(--text-light) !important;
+  border: 1px solid #222d3d !important;
+  border-radius: 6px;
+  padding: 0.75rem 2rem 0.75rem 1.25rem;
+  transition: all 0.3s ease;
+}
+
+.form-select-sci:focus {
+  border-color: var(--neon-green) !important;
+  box-shadow: 0 0 12px var(--neon-green-glow) !important;
+}
+
+/* Neon filter buttons */
+.btn-filter-status {
+  background-color: transparent;
+  color: #a0aec0;
+  border: 1px solid #222d3d;
+  border-radius: 20px;
+  padding: 0.4rem 1.2rem;
+  font-size: 0.9rem;
+  transition: all 0.3s ease;
+}
+
+.btn-filter-status:hover {
+  border-color: var(--neon-blue);
+  color: var(--neon-blue);
+  box-shadow: 0 0 8px var(--neon-blue-glow);
+}
+
+.btn-filter-status.active {
+  background-color: var(--neon-green) !important;
+  border-color: var(--neon-green) !important;
+  color: #000000 !important;
+  font-weight: 500;
+  box-shadow: 0 0 15px var(--neon-green-glow);
+}
+
+/* Interdimensional travel button */
+.btn-sci-random {
+  background-color: var(--panel-dark);
+  color: var(--neon-blue);
+  border: 1px solid var(--neon-blue);
+  border-radius: 6px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-sci-random:hover {
+  background-color: var(--neon-blue);
+  color: #000000;
+  box-shadow: 0 0 18px var(--neon-blue-glow);
+}
+
+/* Cards gallery styling */
+.character-card {
+  background-color: rgba(17, 22, 29, 0.65) !important;
+  backdrop-filter: blur(8px);
+  border: 1px solid #1f2835 !important;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.character-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--neon-green) !important;
+  box-shadow: 0 8px 25px rgba(57, 255, 20, 0.25) !important;
+}
+
+.character-card img {
+  width: 100%;
+  height: 280px;
+  object-fit: cover;
+  border-radius: 0;
+  transition: transform 0.5s ease;
+}
+
+.character-card:hover img {
+  transform: scale(1.04);
+}
+
+.card-title-sci {
+  font-weight: 600;
+  color: #ffffff;
+  transition: color 0.3s ease;
+}
+
+.character-card:hover .card-title-sci {
+  color: var(--neon-green);
+}
+
+/* Badges for status */
+.badge-status {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+
+.badge-status.alive {
+  background-color: rgba(57, 255, 20, 0.15);
+  color: #4ef037;
+  border: 1px solid rgba(57, 255, 20, 0.3);
+}
+
+.badge-status.dead {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+}
+
+.badge-status.unknown {
+  background-color: rgba(156, 163, 175, 0.15);
+  color: #d1d5db;
+  border: 1px solid rgba(156, 163, 175, 0.3);
+}
+
+/* Tech Modal screen styling */
+.modal-sci {
+  background-color: rgba(9, 12, 15, 0.95) !important;
+  border: 2px solid var(--neon-green) !important;
+  box-shadow: 0 0 35px var(--neon-green-glow);
+  border-radius: 12px;
+  color: var(--text-light);
+}
+
+.modal-sci-header {
+  border-bottom: 1px solid #1f2835;
+}
+
+.modal-sci-body img {
+  border: 2px solid var(--neon-blue);
+  box-shadow: 0 0 15px var(--neon-blue-glow);
+  border-radius: 8px;
+}
+
+/* Load more button style */
+.btn-load-more {
+  background-color: transparent;
+  color: var(--neon-green);
+  border: 1px solid var(--neon-green);
+  border-radius: 20px;
+  padding: 0.6rem 2.5rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-load-more:hover {
+  background-color: var(--neon-green);
+  color: #000000;
+  box-shadow: 0 0 15px var(--neon-green-glow);
+}
+
+/* Flash effect class */
+.flash-effect {
+  animation: flashScreen 0.5s ease-out;
+}
+
+@keyframes flashScreen {
+  0% { background-color: rgba(57, 255, 20, 0.4); filter: brightness(2); }
+  100% { background-color: transparent; filter: brightness(1); }
+}
